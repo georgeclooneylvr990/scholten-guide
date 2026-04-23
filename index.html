@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hillary Scholten & MI-3 — Interview Prep Guide</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --blue: #1a4fa0;
+    --blue-light: #2563eb;
+    --blue-pale: #dbeafe;
+    --gold: #d97706;
+    --gold-light: #fef3c7;
+    --green: #059669;
+    --green-light: #d1fae5;
+    --red: #dc2626;
+    --red-light: #fee2e2;
+    --gray: #6b7280;
+    --gray-light: #f3f4f6;
+    --text: #111827;
+    --border: #e5e7eb;
+    --white: #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: var(--text); background: #f8fafc; line-height: 1.5; }
+
+  /* HEADER */
+  .header { background: linear-gradient(135deg, #0f2d6b 0%, #1a4fa0 60%, #2563eb 100%); color: white; padding: 28px 32px 24px; }
+  .header-top { display: flex; align-items: flex-start; gap: 20px; max-width: 1200px; margin: 0 auto; }
+  .header-avatar { width: 80px; height: 80px; border-radius: 50%; background: #fff3; display: flex; align-items: center; justify-content: center; font-size: 36px; flex-shrink: 0; border: 3px solid rgba(255,255,255,0.4); }
+  .header-info { flex: 1; }
+  .header-info h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.5px; }
+  .header-info .subtitle { font-size: 14px; opacity: 0.85; margin-top: 3px; }
+  .header-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .badge { background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3); border-radius: 20px; padding: 3px 12px; font-size: 12px; font-weight: 500; }
+  .badge.gold { background: rgba(217,119,6,0.35); border-color: rgba(217,119,6,0.6); }
+  .header-stats { display: flex; gap: 24px; margin-top: 16px; max-width: 1200px; margin: 16px auto 0; }
+  .stat-pill { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; padding: 10px 18px; }
+  .stat-pill .num { font-size: 22px; font-weight: 700; }
+  .stat-pill .lbl { font-size: 11px; opacity: 0.75; margin-top: 1px; }
+
+  /* NAV */
+  .nav-bar { background: white; border-bottom: 2px solid var(--border); position: sticky; top: 0; z-index: 100; box-shadow: 0 1px 4px rgba(0,0,0,0.07); }
+  .nav-inner { max-width: 1200px; margin: 0 auto; display: flex; overflow-x: auto; gap: 0; }
+  .nav-tab { padding: 14px 20px; font-size: 13px; font-weight: 600; color: var(--gray); cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; transition: all 0.15s; user-select: none; }
+  .nav-tab:hover { color: var(--blue); }
+  .nav-tab.active { color: var(--blue); border-bottom-color: var(--blue); }
+
+  /* MAIN */
+  .main { max-width: 1200px; margin: 0 auto; padding: 28px 20px 60px; }
+
+  /* SECTIONS */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* CARDS & GRIDS */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+  @media (max-width: 768px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+  .card { background: white; border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+  .card h3 { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--gray); margin-bottom: 14px; }
+  .card h2 { font-size: 18px; font-weight: 700; margin-bottom: 12px; color: var(--blue); }
+  .section-title { font-size: 22px; font-weight: 700; color: var(--blue); margin-bottom: 4px; }
+  .section-sub { font-size: 14px; color: var(--gray); margin-bottom: 20px; }
+
+  /* BIO */
+  .bio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+  .timeline { list-style: none; }
+  .timeline li { padding: 8px 0 8px 22px; border-left: 2px solid var(--border); position: relative; font-size: 14px; }
+  .timeline li + li { margin-top: 4px; }
+  .timeline li::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--blue); position: absolute; left: -5px; top: 12px; }
+  .timeline .year { font-weight: 700; color: var(--blue); font-size: 12px; }
+  .timeline .desc { color: var(--text); }
+
+  /* ELECTION RESULTS */
+  .election-bar { margin-bottom: 16px; }
+  .election-bar .label { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; font-weight: 500; }
+  .bar-wrap { background: var(--gray-light); border-radius: 6px; height: 28px; overflow: hidden; display: flex; }
+  .bar-dem { background: linear-gradient(90deg, #1a4fa0, #2563eb); display: flex; align-items: center; padding-left: 10px; color: white; font-size: 13px; font-weight: 700; border-radius: 6px 0 0 6px; transition: width 0.8s ease; }
+  .bar-rep { background: linear-gradient(90deg, #dc2626, #ef4444); display: flex; align-items: center; padding-left: 10px; color: white; font-size: 13px; font-weight: 700; border-radius: 0 6px 6px 0; }
+
+  /* POLICY POSITIONS */
+  .stance { display: flex; gap: 12px; padding: 12px 14px; border-radius: 8px; background: var(--gray-light); margin-bottom: 8px; align-items: flex-start; }
+  .stance-icon { font-size: 20px; flex-shrink: 0; width: 28px; text-align: center; }
+  .stance-body {}
+  .stance-title { font-weight: 700; font-size: 14px; }
+  .stance-desc { font-size: 13px; color: #374151; margin-top: 2px; }
+  .stance.moderate { background: #fffbeb; border-left: 3px solid var(--gold); }
+  .stance.progressive { background: var(--blue-pale); border-left: 3px solid var(--blue); }
+  .stance.bipartisan { background: var(--green-light); border-left: 3px solid var(--green); }
+
+  /* MODERATISM METER */
+  .meter-wrap { margin: 16px 0; }
+  .meter-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--gray); margin-bottom: 6px; }
+  .meter-bar { height: 16px; border-radius: 8px; background: linear-gradient(90deg, #1a4fa0 0%, #818cf8 45%, #d97706 100%); position: relative; }
+  .meter-marker { position: absolute; width: 4px; height: 24px; background: #1f2937; border-radius: 2px; top: -4px; transform: translateX(-50%); }
+  .meter-marker-label { position: absolute; top: 24px; transform: translateX(-50%); font-size: 11px; font-weight: 700; white-space: nowrap; }
+
+  /* DIVERGENCES */
+  .diverge-item { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 12px 14px; margin-bottom: 8px; }
+  .diverge-item .di-title { font-weight: 700; font-size: 14px; color: #92400e; }
+  .diverge-item .di-desc { font-size: 13px; color: #78350f; margin-top: 3px; }
+
+  /* DISTRICT MAP PLACEHOLDER */
+  .map-placeholder { background: linear-gradient(135deg, #dbeafe, #e0e7ff); border: 2px dashed #93c5fd; border-radius: 12px; padding: 32px; text-align: center; color: #1e40af; margin-bottom: 20px; }
+  .map-placeholder h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+  .map-placeholder p { font-size: 13px; opacity: 0.8; }
+
+  /* CITY CARDS */
+  .city-selector { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .city-btn { padding: 7px 16px; border-radius: 20px; border: 2px solid var(--border); background: white; cursor: pointer; font-size: 13px; font-weight: 600; color: var(--gray); transition: all 0.15s; }
+  .city-btn:hover { border-color: var(--blue); color: var(--blue); }
+  .city-btn.active { background: var(--blue); border-color: var(--blue); color: white; }
+  .city-panel { display: none; }
+  .city-panel.active { display: block; }
+  .city-header { background: linear-gradient(135deg, #1a4fa0, #2563eb); color: white; border-radius: 12px 12px 0 0; padding: 20px 24px; }
+  .city-header h2 { font-size: 22px; font-weight: 700; }
+  .city-header .city-meta { font-size: 13px; opacity: 0.85; margin-top: 4px; }
+  .city-body { background: white; border: 1px solid var(--border); border-top: none; border-radius: 0 0 12px 12px; padding: 20px; }
+  .city-stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+  .city-stat { background: var(--gray-light); border-radius: 8px; padding: 12px; text-align: center; }
+  .city-stat .val { font-size: 20px; font-weight: 700; color: var(--blue); }
+  .city-stat .lbl { font-size: 11px; color: var(--gray); margin-top: 2px; }
+  @media (max-width: 600px) { .city-stats-row { grid-template-columns: 1fr 1fr; } }
+
+  /* FUNDING */
+  .funding-item { display: flex; gap: 14px; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 8px; background: white; align-items: flex-start; }
+  .funding-item .fi-amount { background: var(--blue-pale); color: var(--blue); border-radius: 6px; padding: 4px 10px; font-size: 13px; font-weight: 700; white-space: nowrap; flex-shrink: 0; }
+  .funding-item .fi-body {}
+  .funding-item .fi-title { font-weight: 700; font-size: 14px; }
+  .funding-item .fi-loc { font-size: 12px; color: var(--gray); margin-top: 2px; }
+  .funding-item.big { border-color: var(--blue); background: var(--blue-pale); }
+  .funding-item.big .fi-title { color: var(--blue); }
+
+  /* IMMIGRANT */
+  .immigrant-card { background: white; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 12px; }
+  .immigrant-card .ic-header { padding: 12px 16px; font-weight: 700; font-size: 15px; color: white; }
+  .immigrant-card .ic-body { padding: 14px 16px; font-size: 13px; }
+  .immigrant-card .ic-stat { display: inline-block; background: var(--gray-light); border-radius: 6px; padding: 4px 10px; margin: 4px 4px 0 0; font-size: 12px; font-weight: 600; }
+
+  /* NEWS ITEMS */
+  .news-item { border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin-bottom: 10px; background: white; }
+  .news-item .ni-date { font-size: 11px; color: var(--gray); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+  .news-item .ni-title { font-weight: 700; font-size: 15px; margin-top: 3px; }
+  .news-item .ni-body { font-size: 13px; color: #374151; margin-top: 5px; }
+  .news-item.highlight { border-color: var(--blue); background: var(--blue-pale); }
+
+  /* QUOTES */
+  .quote-block { border-left: 4px solid var(--blue); background: var(--gray-light); padding: 14px 18px; border-radius: 0 8px 8px 0; margin-bottom: 12px; }
+  .quote-block blockquote { font-size: 15px; font-style: italic; color: #1f2937; }
+  .quote-block cite { font-size: 12px; color: var(--gray); margin-top: 6px; display: block; font-style: normal; }
+
+  /* LEGISLATION TABLE */
+  .leg-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .leg-table th { background: var(--gray-light); padding: 8px 12px; text-align: left; font-weight: 700; color: var(--gray); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .leg-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .leg-table tr:last-child td { border-bottom: none; }
+  .leg-tag { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 600; margin-left: 4px; }
+  .leg-tag.bipartisan { background: var(--green-light); color: #065f46; }
+  .leg-tag.passed { background: #d1fae5; color: #065f46; }
+  .leg-tag.sponsored { background: var(--blue-pale); color: var(--blue); }
+
+  /* CAUCUS PILLS */
+  .caucus-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+  .caucus-pill { padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; }
+  .caucus-pill.centrist { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+  .caucus-pill.bipartisan { background: var(--green-light); color: #065f46; border: 1px solid #6ee7b7; }
+  .caucus-pill.dem { background: var(--blue-pale); color: var(--blue); border: 1px solid #93c5fd; }
+
+  /* CHARTS */
+  .chart-wrap { position: relative; height: 220px; margin-bottom: 8px; }
+  .chart-title { font-size: 13px; font-weight: 700; color: var(--gray); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  /* KEY FACTS */
+  .key-fact { display: flex; gap: 10px; align-items: flex-start; padding: 10px; border-radius: 6px; background: var(--gray-light); margin-bottom: 6px; }
+  .key-fact .kf-icon { font-size: 18px; flex-shrink: 0; }
+  .key-fact .kf-text { font-size: 13px; }
+  .key-fact .kf-text strong { display: block; font-size: 12px; color: var(--gray); font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; }
+
+  /* CHALLENGES */
+  .challenge { background: #fff7ed; border: 1px solid #fed7aa; border-radius: 8px; padding: 12px 14px; margin-bottom: 8px; }
+  .challenge .ch-title { font-weight: 700; font-size: 14px; color: #9a3412; }
+  .challenge .ch-desc { font-size: 13px; color: #7c2d12; margin-top: 3px; }
+
+  /* TOGGLE SECTION */
+  .toggle-section { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin-bottom: 8px; }
+  .toggle-header { padding: 12px 16px; cursor: pointer; font-weight: 700; font-size: 14px; background: var(--gray-light); display: flex; justify-content: space-between; align-items: center; user-select: none; }
+  .toggle-header:hover { background: #e9ecef; }
+  .toggle-body { padding: 14px 16px; display: none; font-size: 13px; background: white; }
+  .toggle-body.open { display: block; }
+  .toggle-arrow { transition: transform 0.2s; }
+  .toggle-arrow.open { transform: rotate(180deg); }
+
+  /* PRINT */
+  @media print { .nav-bar { position: static; } .section { display: block !important; } }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-top">
+    <div class="header-avatar">👩‍⚖️</div>
+    <div class="header-info">
+      <h1>Rep. Hillary Scholten</h1>
+      <div class="subtitle">Michigan's 3rd Congressional District · Since January 2023 · First woman, first Democrat from GR since 1977</div>
+      <div class="header-badges">
+        <span class="badge">New Democrat Coalition</span>
+        <span class="badge">Problem Solvers Caucus</span>
+        <span class="badge gold">Immigration Attorney</span>
+        <span class="badge">Transportation Committee</span>
+        <span class="badge">Top 25 Bipartisan Dems</span>
+      </div>
+    </div>
+  </div>
+  <div class="header-stats">
+    <div class="stat-pill"><div class="num">53.7%</div><div class="lbl">2024 Vote Share</div></div>
+    <div class="stat-pill"><div class="num">~791K</div><div class="lbl">District Population</div></div>
+    <div class="stat-pill"><div class="num">$41.5M+</div><div class="lbl">Federal $ Secured</div></div>
+    <div class="stat-pill"><div class="num">#51</div><div class="lbl">House Bipartisan Rank</div></div>
+    <div class="stat-pill"><div class="num">11.1%</div><div class="lbl">Hispanic/Latino</div></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav-bar">
+  <div class="nav-inner">
+    <div class="nav-tab active" onclick="showSection('bio')">👤 Bio & Elections</div>
+    <div class="nav-tab" onclick="showSection('policy')">⚖️ Policy & Ideology</div>
+    <div class="nav-tab" onclick="showSection('legislation')">📋 Legislation</div>
+    <div class="nav-tab" onclick="showSection('district')">🗺️ The District</div>
+    <div class="nav-tab" onclick="showSection('cities')">🏙️ Cities</div>
+    <div class="nav-tab" onclick="showSection('funding')">💰 Accomplishments</div>
+    <div class="nav-tab" onclick="showSection('immigrants')">🌍 Immigrant Communities</div>
+    <div class="nav-tab" onclick="showSection('news')">📰 News & Quotes</div>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- ===================== BIO & ELECTIONS ===================== -->
+<div class="section active" id="section-bio">
+  <div class="section-title">Biography & Election History</div>
+  <div class="section-sub">Background, career path, and how she got to Congress</div>
+
+  <div class="grid-2" style="margin-bottom:20px">
+    <div class="card">
+      <h3>Personal Background</h3>
+      <ul class="timeline">
+        <li><span class="year">Feb 22, 1982</span><br><span class="desc">Born in Grand Rapids, MI. Grew up in Hudsonville. Dutch Reformed heritage; raised in Christian Reformed Church.</span></li>
+        <li><span class="year">2004</span><br><span class="desc">B.A., Gordon College (Massachusetts). Post-graduation: social worker, housing advocacy at AIDS Action Committee.</span></li>
+        <li><span class="year">2011</span><br><span class="desc">J.D., University of Maryland School of Law. Clerked on immigration cases at U.S. Court of Appeals, 2nd Circuit.</span></li>
+        <li><span class="year">2013–2017</span><br><span class="desc">Attorney Adviser, Board of Immigration Appeals, U.S. DOJ (Obama admin) — shaped federal immigration policy and civil rights.</span></li>
+        <li><span class="year">2017–2022</span><br><span class="desc">Staff attorney, Michigan Immigrant Rights Center; then private immigration law practice in Grand Rapids.</span></li>
+        <li><span class="year">2020</span><br><span class="desc">First run for Congress (old MI-3) — lost to Peter Meijer 47%–53%, but closest Dem performance there since 1982.</span></li>
+        <li><span class="year">Nov 2022</span><br><span class="desc">Elected to new MI-3 (post-redistricting), defeating John Gibbs 54.9%–42%. Historic firsts: first woman and first Dem from GR since 1977.</span></li>
+        <li><span class="year">Nov 2024</span><br><span class="desc">Re-elected, defeating Paul Hudson 53.7%–43.8%. Solid 10-point margin in competitive district.</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Key Facts</h3>
+      <div class="key-fact"><div class="kf-icon">⚖️</div><div class="kf-text"><strong>Career Distinction</strong>First immigration attorney to serve in Congress from Michigan; one of very few nationally.</div></div>
+      <div class="key-fact"><div class="kf-icon">⛪</div><div class="kf-text"><strong>Faith Identity</strong>Active deacon at LaGrave Avenue CRC, Grand Rapids. One of very few House Dems who actively campaigns on Christian faith.</div></div>
+      <div class="key-fact"><div class="kf-icon">🏛️</div><div class="kf-text"><strong>Historic Firsts</strong>First woman ever to represent MI-3. First Democrat to represent Grand Rapids in Congress since 1977.</div></div>
+      <div class="key-fact"><div class="kf-icon">🤝</div><div class="kf-text"><strong>Bipartisan Rank</strong>#51 in House overall; 2nd most bipartisan in Michigan delegation. Top 25 most bipartisan House Democrats.</div></div>
+      <div class="key-fact"><div class="kf-icon">🎓</div><div class="kf-text"><strong>Calvin University Connection</strong>Her (ex-)husband Jesse Holcomb was a journalism professor at Calvin University in Grand Rapids.</div></div>
+      <div class="key-fact"><div class="kf-icon">🇳🇱</div><div class="kf-text"><strong>Roots</strong>Great-great-grandparents emigrated from the Netherlands. Grew up in Hudsonville, a Dutch Reformed suburb. Unity Christian High School alum.</div></div>
+      <div class="key-fact"><div class="kf-icon">🏠</div><div class="kf-text"><strong>Committees (119th Congress)</strong>House Transportation & Infrastructure (Subcommittee on Coast Guard & Maritime Transport). Previously: Small Business (118th).</div></div>
+    </div>
+  </div>
+
+  <!-- ELECTION RESULTS -->
+  <div class="card" style="margin-bottom:20px">
+    <h3>Election Results</h3>
+    <p style="font-size:13px;color:var(--gray);margin-bottom:16px">Click a year to see results. MI-3 was redrawn after 2020 redistricting — old district was much more Republican.</p>
+
+    <div style="display:flex;gap:10px;margin-bottom:20px">
+      <button class="city-btn active" onclick="showElection('2024',this)">2024</button>
+      <button class="city-btn" onclick="showElection('2022',this)">2022</button>
+      <button class="city-btn" onclick="showElection('2020',this)">2020 (loss)</button>
+    </div>
+
+    <div id="elec-2024">
+      <div class="election-bar">
+        <div class="label"><span>Hillary Scholten (D)</span><span>225,510 votes · 53.66%</span></div>
+        <div class="bar-wrap"><div class="bar-dem" style="width:54%">53.7%</div><div class="bar-rep" style="width:44%">43.8%</div></div>
+      </div>
+      <div class="election-bar">
+        <div class="label"><span>Paul Hudson (R)</span><span>183,952 votes · 43.77%</span></div>
+      </div>
+      <p style="font-size:13px;color:var(--gray);margin-top:8px">Margin: ~10 points. Solid hold in a competitive district. Won primary with 91% (primary challenger: Salim Al-Shatel, ran on ceasefire/Gaza platform).</p>
+    </div>
+    <div id="elec-2022" style="display:none">
+      <div class="election-bar">
+        <div class="label"><span>Hillary Scholten (D)</span><span>185,989 votes · 54.87%</span></div>
+        <div class="bar-wrap"><div class="bar-dem" style="width:55%">54.9%</div><div class="bar-rep" style="width:42%">42%</div></div>
+      </div>
+      <div class="election-bar">
+        <div class="label"><span>John Gibbs (R)</span><span>142,229 votes · 41.96%</span></div>
+      </div>
+      <p style="font-size:13px;color:var(--gray);margin-top:8px">First election in newly redrawn MI-3. ~13-point margin. Gibbs was a Trump-endorsed election-denier who defeated moderate Peter Meijer in the GOP primary — made the seat more winnable for Scholten.</p>
+    </div>
+    <div id="elec-2020" style="display:none">
+      <div class="election-bar">
+        <div class="label"><span>Hillary Scholten (D)</span><span>189,769 votes · 47.04%</span></div>
+        <div class="bar-wrap"><div class="bar-dem" style="width:47%">47%</div><div class="bar-rep" style="width:53%">53%</div></div>
+      </div>
+      <div class="election-bar">
+        <div class="label"><span>Peter Meijer (R)</span><span>213,649 votes · 52.96%</span></div>
+      </div>
+      <p style="font-size:13px;color:var(--gray);margin-top:8px">Lost on old MI-3 (before redistricting), which was heavily Republican. BUT this was the closest Dem performance in that district since 1982 — established her as a serious candidate.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Caucus Memberships & What They Signal</h3>
+    <div class="caucus-grid" style="margin-bottom:14px">
+      <span class="caucus-pill centrist">New Democrat Coalition (centrist)</span>
+      <span class="caucus-pill bipartisan">Problem Solvers Caucus (bipartisan)</span>
+      <span class="caucus-pill dem">Democratic Women's Caucus (Vice-Chair)</span>
+      <span class="caucus-pill dem">Child Labor Prevention Task Force (Co-Chair)</span>
+      <span class="caucus-pill dem">Franchise Caucus (Co-Chair)</span>
+      <span class="caucus-pill dem">Black Maternal Health Caucus</span>
+      <span class="caucus-pill dem">Congressional Equality Caucus</span>
+      <span class="caucus-pill dem">Future Forum</span>
+    </div>
+    <p style="font-size:13px;color:#374151">Her membership in the <strong>New Democrat Coalition</strong> (centrist) and <strong>Problem Solvers Caucus</strong> (explicitly bipartisan, 50/50 split R/D) signals a deliberate deal-making, moderate posture — not aligned with the progressive/Squad wing.</p>
+  </div>
+</div>
+
+<!-- ===================== POLICY ===================== -->
+<div class="section" id="section-policy">
+  <div class="section-title">Policy Positions & Ideology</div>
+  <div class="section-sub">Where she stands, how moderate she is, and where she breaks from the party</div>
+
+  <!-- MODERATION METER -->
+  <div class="card" style="margin-bottom:20px">
+    <h3>Ideological Position</h3>
+    <div class="meter-wrap">
+      <div class="meter-label"><span>Progressive / Left</span><span>Centrist</span><span>Conservative Dem</span></div>
+      <div class="meter-bar">
+        <div class="meter-marker" style="left:42%">
+          <div class="meter-marker-label">Scholten<br>~42</div>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:13px;color:#374151;margin-top:36px">Scholten occupies the <strong>center-left to centrist</strong> lane of the Democratic Party. She is firmly not a progressive — she rejects the Squad-style ideological politics — but she's also not a conservative Democrat. Her deal: appeal to religiously observant, working-class, and former-Republican voters in a district that was heavily Republican until 2022 redistricting.</p>
+    <p style="font-size:13px;color:#374151;margin-top:8px"><strong>Her own frame:</strong> "So much of the story of West Michigan is people feeling like they didn't leave the Republican Party, but the Republican Party left them."</p>
+  </div>
+
+  <!-- SIGNATURE ISSUE: FAITH -->
+  <div class="card" style="margin-bottom:20px;border:2px solid var(--gold);background:#fffbeb;">
+    <h3 style="color:#92400e">🌟 Her Signature Distinctive: Faith as Politics</h3>
+    <p style="font-size:14px;margin-bottom:12px">This is arguably the most distinctive thing about Scholten nationally. She is one of very few House Democrats who actively campaigns on Christian faith and argues Democrats ceded that ground by mistake.</p>
+    <div class="quote-block">
+      <blockquote>"Our biggest mistake has been completely giving up that lane of faith."</blockquote>
+      <cite>— Scholten, 19th News, 2023</cite>
+    </div>
+    <div class="quote-block">
+      <blockquote>"It's really important for me to talk about being a Christian and a pro-choice Democrat, and how those two things can and very much do exist together."</blockquote>
+      <cite>— Ms. Magazine, 2024</cite>
+    </div>
+    <p style="font-size:13px;color:#78350f">She publicly described herself as a <strong>"pro-choice Christian who chose life"</strong> — referencing her personal experience with a complex pregnancy loss. She attends LaGrave Avenue CRC and serves as a deacon. Her faith-centered approach is explicitly strategic: her district is deeply Dutch Reformed, Calvinist, religiously observant.</p>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:20px">
+    <div class="card">
+      <h3>Key Policy Positions</h3>
+      <div class="stance progressive">
+        <div class="stance-icon">🚫</div>
+        <div class="stance-body">
+          <div class="stance-title">Abortion/Reproductive Rights</div>
+          <div class="stance-desc">Strongly pro-choice. Frames through personal pregnancy loss experience and Christian faith. Calls abortion access "privacy and freedom from government control."</div>
+        </div>
+      </div>
+      <div class="stance progressive">
+        <div class="stance-icon">🔫</div>
+        <div class="stance-body">
+          <div class="stance-title">Gun Safety</div>
+          <div class="stance-desc">Moms Demand Action Gun Sense candidate. Supports universal background checks, red flag laws, safe storage, ban on ghost guns.</div>
+        </div>
+      </div>
+      <div class="stance bipartisan">
+        <div class="stance-icon">🏥</div>
+        <div class="stance-body">
+          <div class="stance-title">Healthcare</div>
+          <div class="stance-desc">Supports ACA and pre-existing condition protections. Voted for Lower Costs, More Transparency Act (passed 320-71 bipartisan).</div>
+        </div>
+      </div>
+      <div class="stance moderate">
+        <div class="stance-icon">🌐</div>
+        <div class="stance-body">
+          <div class="stance-title">Immigration</div>
+          <div class="stance-desc">Deep expertise as former immigration attorney and DOJ official. Supports comprehensive reform (co-sponsored the Dignity Act). But voted YES on the Laken Riley Act — a moderate break from most Dems.</div>
+        </div>
+      </div>
+      <div class="stance moderate">
+        <div class="stance-icon">🇮🇱</div>
+        <div class="stance-body">
+          <div class="stance-title">Israel / Gaza</div>
+          <div class="stance-desc">Called U.S.-Israel relationship "ironclad." Voted for Israel/Ukraine/Taiwan aid package. Refused to call for ceasefire. Voted to ban citing Gaza Health Ministry statistics — drew significant criticism.</div>
+        </div>
+      </div>
+      <div class="stance progressive">
+        <div class="stance-icon">🏠</div>
+        <div class="stance-body">
+          <div class="stance-title">Housing Affordability</div>
+          <div class="stance-desc">Identifies as top constituent concern. Home prices doubled in GR while incomes only rose ~30%. Hosted Congressional Dialogue Series on housing. Cited 21st Century Road to Housing Act as model.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Where She Diverges from Dem Orthodoxy</h3>
+      <p style="font-size:13px;color:var(--gray);margin-bottom:12px">She is a moderate Democrat with several positions that break from the progressive wing:</p>
+      <div class="diverge-item">
+        <div class="di-title">✅ Voted YES on Laken Riley Act (2025)</div>
+        <div class="di-desc">One of 46 House Democrats to vote for this border security bill strongly opposed by most progressives. Signals she'll cross party lines on immigration enforcement when it aligns with constituents' views.</div>
+      </div>
+      <div class="diverge-item">
+        <div class="di-title">🇮🇱 Refused Gaza Ceasefire</div>
+        <div class="di-desc">Refused to call for a ceasefire in Gaza. Faced a primary challenger (Salim Al-Shatel) in 2024 specifically over this. Voted to ban citing Gaza Health Ministry statistics.</div>
+      </div>
+      <div class="diverge-item">
+        <div class="di-title">⛪ Christian Faith Advocacy</div>
+        <div class="di-desc">Argued Democrats made a "mistake" by ceding the faith lane. Actively campaigns on her Christianity — unusual for a House Democrat, especially on reproductive rights.</div>
+      </div>
+      <div class="diverge-item">
+        <div class="di-title">📣 Called for Biden to Step Aside</div>
+        <div class="di-desc">Was the first member of Michigan's congressional delegation to call for Biden to step down as 2024 presidential nominee — a politically risky move before it became conventional wisdom.</div>
+      </div>
+      <div class="diverge-item">
+        <div class="di-title">🤝 Problem Solvers Caucus</div>
+        <div class="di-desc">Active member of explicitly bipartisan 50/50 caucus — unusual for a Democrat representing a competitive swing district. Signals genuine deal-making over party-line voting.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>DOGE & Trump Resistance (2025) — An Active Fighter</h3>
+    <p style="font-size:13px;color:#374151;margin-bottom:12px">In 2025 Scholten has been one of the more vocal critics of DOGE and the Trump administration's impact on Michigan specifically:</p>
+    <div class="grid-2">
+      <div>
+        <div class="key-fact"><div class="kf-icon">📋</div><div class="kf-text"><strong>CLEAR Act</strong>Introduced bill to subject DOGE and temporary organizations to FOIA requirements.</div></div>
+        <div class="key-fact"><div class="kf-icon">✊</div><div class="kf-text"><strong>TSA Funding Win</strong>Successfully fought to unfreeze $16M+ in TSA airport security funding frozen by Trump EO — preserved 50+ construction jobs.</div></div>
+        <div class="key-fact"><div class="kf-icon">🏛️</div><div class="kf-text"><strong>Town Hall (March 2025)</strong>1,000+ constituents attended. Reports "literally thousands" of calls about DOGE. Called Trump a "wannabe dictator."</div></div>
+      </div>
+      <div>
+        <div class="quote-block" style="margin-bottom:12px">
+          <blockquote>"This was a clear case of Trump and Musk putting political ideology over common sense."</blockquote>
+          <cite>— On the frozen TSA funds</cite>
+        </div>
+        <div class="quote-block">
+          <blockquote>"I'm not going to let our government be hijacked by a wannabe dictator."</blockquote>
+          <cite>— At March 2025 town hall</cite>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== LEGISLATION ===================== -->
+<div class="section" id="section-legislation">
+  <div class="section-title">Key Legislation</div>
+  <div class="section-sub">Bills she's sponsored, co-sponsored, and notable votes</div>
+
+  <div class="card" style="margin-bottom:20px">
+    <h3>Bills Sponsored (Selected)</h3>
+    <table class="leg-table">
+      <thead><tr><th>Bill</th><th>Focus Area</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>East Beltline RAISE Grant</strong></td>
+          <td>Infrastructure</td>
+          <td>$25M secured; bridge over I-96 widened, bike lanes added. Construction March–Nov 2027.</td>
+        </tr>
+        <tr>
+          <td><strong>Child Labor Enforcement Act (H.R. 7002)</strong><span class="leg-tag sponsored">Sponsored</span></td>
+          <td>Labor Rights</td>
+          <td>Amends FLSA to increase penalties for child labor violations. She co-chairs Child Labor Prevention Task Force.</td>
+        </tr>
+        <tr>
+          <td><strong>CLEAR Act</strong><span class="leg-tag sponsored">Sponsored</span></td>
+          <td>Accountability</td>
+          <td>Would subject DOGE and similar temporary organizations to Freedom of Information Act requirements.</td>
+        </tr>
+        <tr>
+          <td><strong>Coast Guard Pay Protection Act</strong><span class="leg-tag bipartisan">Bipartisan</span></td>
+          <td>Military/Maritime</td>
+          <td>Ensures Coast Guard members get paid during government shutdowns. Related to her T&amp;I committee role.</td>
+        </tr>
+        <tr>
+          <td><strong>Local Water Protection Act (H.R. 7376)</strong><span class="leg-tag sponsored">Sponsored</span></td>
+          <td>Environment</td>
+          <td>Protecting local waterways — relevant to Grand River, Lake Michigan shoreline in district.</td>
+        </tr>
+        <tr>
+          <td><strong>Roadway Resiliency Act (H.R. 8186)</strong><span class="leg-tag sponsored">Sponsored</span></td>
+          <td>Infrastructure</td>
+          <td>Infrastructure resilience for roads.</td>
+        </tr>
+        <tr>
+          <td><strong>Fatigued Pilot Protection Act (H.R. 7191)</strong><span class="leg-tag sponsored">Sponsored</span></td>
+          <td>Aviation Safety</td>
+          <td>Relevant to Gerald R. Ford International Airport in district.</td>
+        </tr>
+        <tr>
+          <td><strong>Main Street Competes Act</strong><span class="leg-tag bipartisan">Bipartisan</span><span class="leg-tag passed">Passed Committee</span></td>
+          <td>Small Business</td>
+          <td>With Rep. Blaine Luetkemeyer (R); passed out of committee unanimously. Helps small businesses compete.</td>
+        </tr>
+        <tr>
+          <td><strong>Small Business Defense Contract Protection Act</strong><span class="leg-tag sponsored">Sponsored</span></td>
+          <td>Small Business / Defense</td>
+          <td>Ensures DoD small business contracts are properly allocated to small businesses.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card" style="margin-bottom:20px">
+    <h3>Co-Sponsored</h3>
+    <table class="leg-table">
+      <thead><tr><th>Bill</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Dignity Act</strong> — Comprehensive Immigration Reform<span class="leg-tag bipartisan">Bipartisan</span></td>
+          <td>Co-sponsored with Reps. Salazar, Escobar, and others. Bipartisan comprehensive immigration reform. Leverages her deep immigration law expertise.</td>
+        </tr>
+        <tr>
+          <td><strong>Iran War Powers Resolution</strong></td>
+          <td>Bipartisan effort to limit executive war powers re: Iran.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Notable Votes</h3>
+    <table class="leg-table">
+      <thead><tr><th>Vote</th><th>Result</th><th>Scholten</th><th>Significance</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Laken Riley Act (2025)</strong></td>
+          <td>Passed</td>
+          <td style="color:var(--gold);font-weight:700">YES ⚠️</td>
+          <td>One of 46 House Democrats to vote yes. Border security bill strongly opposed by most progressives. Notable moderate break.</td>
+        </tr>
+        <tr>
+          <td><strong>Ukraine/Israel/Taiwan Supplemental Aid (Apr 2024)</strong></td>
+          <td>Passed 316-94</td>
+          <td style="color:var(--green);font-weight:700">YES ✓</td>
+          <td>Supported aid to Israel despite pressure from left. Called U.S.-Israel relationship "ironclad."</td>
+        </tr>
+        <tr>
+          <td><strong>Lower Costs, More Transparency Act (H.R. 5378)</strong></td>
+          <td>Passed 320-71</td>
+          <td style="color:var(--green);font-weight:700">YES ✓</td>
+          <td>Bipartisan healthcare transparency bill. Dec 2023.</td>
+        </tr>
+        <tr>
+          <td><strong>SHIP Act (H.R. 3774)</strong></td>
+          <td>Passed 342-69</td>
+          <td style="color:var(--green);font-weight:700">YES ✓</td>
+          <td>Bipartisan vote. Nov 2023.</td>
+        </tr>
+        <tr>
+          <td><strong>Gaza Health Ministry Stats Amendment</strong></td>
+          <td>—</td>
+          <td style="color:var(--gold);font-weight:700">YES ⚠️</td>
+          <td>Voted with 62 other Dems to ban State Dept from citing Gaza Health Ministry death toll data. Drew criticism from pro-Palestinian activists.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ===================== DISTRICT ===================== -->
+<div class="section" id="section-district">
+  <div class="section-title">Michigan's 3rd Congressional District</div>
+  <div class="section-sub">Geography, demographics, economy, and key challenges</div>
+
+  <div class="map-placeholder">
+    <h3>📍 MI-3 District Coverage</h3>
+    <p><strong>Kent County</strong> (Grand Rapids, Wyoming, Kentwood, Walker, Grandville, East Grand Rapids, Rockford, Cedar Springs) · <strong>Muskegon County</strong> (Muskegon, Muskegon Heights, North Muskegon, Norton Shores) · <strong>Ottawa County</strong> (Grand Haven, Ferrysburg, Coopersville, Allendale Township, Spring Lake Township)</p>
+    <p style="margin-top:8px">804.8 sq miles · Mix of urban core, industrial suburbs, small towns, farmland &amp; Lake Michigan shoreline</p>
+  </div>
+
+  <div class="grid-3" style="margin-bottom:20px">
+    <div class="card">
+      <h3>Population</h3>
+      <div class="chart-title">Race & Ethnicity</div>
+      <div class="chart-wrap"><canvas id="raceChart"></canvas></div>
+    </div>
+    <div class="card">
+      <h3>Economy</h3>
+      <div class="chart-title">Top Industries by Employment</div>
+      <div class="chart-wrap"><canvas id="industryChart"></canvas></div>
+    </div>
+    <div class="card">
+      <h3>District Snapshot</h3>
+      <div class="key-fact"><div class="kf-icon">👥</div><div class="kf-text"><strong>Total Population</strong>791,175</div></div>
+      <div class="key-fact"><div class="kf-icon">💵</div><div class="kf-text"><strong>Median HH Income</strong>$77,215</div></div>
+      <div class="key-fact"><div class="kf-icon">💸</div><div class="kf-text"><strong>Per Capita Income</strong>$41,994</div></div>
+      <div class="key-fact"><div class="kf-icon">📉</div><div class="kf-text"><strong>Poverty Rate</strong>11.4% (~88,257 people)</div></div>
+      <div class="key-fact"><div class="kf-icon">🎓</div><div class="kf-text"><strong>Bachelor's Degree+</strong>39.5% of adults 25+</div></div>
+      <div class="key-fact"><div class="kf-icon">🏠</div><div class="kf-text"><strong>Median Home Value</strong>$309,200</div></div>
+      <div class="key-fact"><div class="kf-icon">🌍</div><div class="kf-text"><strong>Foreign-Born</strong>~4.6% district-wide; ~10.9% in Grand Rapids city</div></div>
+      <div class="key-fact"><div class="kf-icon">📅</div><div class="kf-text"><strong>Median Age</strong>36.5 years</div></div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:20px">
+    <div class="card">
+      <h3>Major Employers (District & Metro)</h3>
+      <table class="leg-table">
+        <thead><tr><th>Employer</th><th>Industry</th><th>Scale</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Corewell Health</strong> (fmr. Spectrum Health)</td><td>Healthcare</td><td>31,000+ employees; $7B+ economic impact</td></tr>
+          <tr><td><strong>Meijer</strong></td><td>Retail/Grocery (HQ in Walker)</td><td>10,340+ employees</td></tr>
+          <tr><td><strong>Steelcase</strong></td><td>Office Furniture (HQ Grand Rapids)</td><td>10,000+ worldwide</td></tr>
+          <tr><td><strong>Gordon Food Service</strong></td><td>Food Distribution</td><td>Grand Rapids metro HQ</td></tr>
+          <tr><td><strong>Bissell</strong></td><td>Floor Care Products (HQ Walker)</td><td>Regional HQ</td></tr>
+          <tr><td><strong>Van Andel Institute</strong></td><td>Biomedical Research</td><td>Grand Rapids</td></tr>
+          <tr><td><strong>Shape Corp</strong></td><td>Automotive Components (HQ Grand Haven)</td><td>Global operations</td></tr>
+          <tr><td><strong>GHSP</strong></td><td>Mechanical/Electromechanical Systems (Grand Haven)</td><td>Global operations</td></tr>
+          <tr><td><strong>Amway/Alticor</strong></td><td>Consumer Goods/Direct Sales</td><td>HQ Ada Township (adjacent)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>🚨 District Challenges</h3>
+      <div class="challenge">
+        <div class="ch-title">🏠 Housing Affordability Crisis</div>
+        <div class="ch-desc">Grand Rapids home prices doubled in 10 years while incomes rose only ~30%. Scholten's #1 constituent concern; hosted Congressional Dialogue Series on it.</div>
+      </div>
+      <div class="challenge">
+        <div class="ch-title">🚰 Lead Pipes</div>
+        <div class="ch-desc">Grand Rapids has 21,000+ lead service lines — more than half in low-income and minority communities. Scholten pushing Bipartisan Infrastructure Law funds.</div>
+      </div>
+      <div class="challenge">
+        <div class="ch-title">📉 Industrial Decline (Muskegon)</div>
+        <div class="ch-desc">Muskegon and Muskegon Heights have 24–34% poverty rates from long-term manufacturing job losses. Muskegon Heights: ~18% unemployment, majority-Black city.</div>
+      </div>
+      <div class="challenge">
+        <div class="ch-title">🛣️ Aging Infrastructure</div>
+        <div class="ch-desc">Aging roads and bridges (East Beltline/I-96 bridge being replaced), airport security systems, water treatment plants all need major investment.</div>
+      </div>
+      <div class="challenge">
+        <div class="ch-title">👶 Child Labor</div>
+        <div class="ch-desc">Scholten's focus on child labor enforcement reflects real issues in district manufacturing and agricultural sectors — she co-chairs the Task Force.</div>
+      </div>
+      <div class="challenge">
+        <div class="ch-title">💸 Federal Funding Threats (2025)</div>
+        <div class="ch-desc">DOGE and Trump admin freezing/canceling infrastructure grants puts previously secured federal investments at risk. Scholten is actively fighting rollbacks.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Kent County Economic Snapshot (District Core)</h3>
+    <div class="grid-3">
+      <div class="city-stat"><div class="val">~346K</div><div class="lbl">Total Employment (2024)</div></div>
+      <div class="city-stat"><div class="val">4.1%</div><div class="lbl">Unemployment Rate (Dec 2024)</div></div>
+      <div class="city-stat"><div class="val">$1.09M+</div><div class="lbl">Metro Area Population</div></div>
+      <div class="city-stat"><div class="val">62,218</div><div class="lbl">Manufacturing Jobs</div></div>
+      <div class="city-stat"><div class="val">53,863</div><div class="lbl">Healthcare Jobs</div></div>
+      <div class="city-stat"><div class="val">#2</div><div class="lbl">Largest CSA in Michigan (after Metro Detroit)</div></div>
+    </div>
+    <p style="font-size:13px;color:var(--gray);margin-top:12px">Grand Rapids is often called one of the best mid-sized cities in the U.S. for business. The legacy "Furniture City" manufacturing base evolved into healthcare, biomedical research, professional services, and food distribution. The downtown is experiencing rapid development.</p>
+  </div>
+</div>
+
+<!-- ===================== CITIES ===================== -->
+<div class="section" id="section-cities">
+  <div class="section-title">City-by-City Breakdown</div>
+  <div class="section-sub">Key cities across the district — demographics, economy, and what Scholten has done for each</div>
+
+  <div class="city-selector">
+    <button class="city-btn active" onclick="showCity('gr',this)">Grand Rapids</button>
+    <button class="city-btn" onclick="showCity('wyoming',this)">Wyoming</button>
+    <button class="city-btn" onclick="showCity('kentwood',this)">Kentwood</button>
+    <button class="city-btn" onclick="showCity('walker',this)">Walker</button>
+    <button class="city-btn" onclick="showCity('muskegon',this)">Muskegon</button>
+    <button class="city-btn" onclick="showCity('muskegon-heights',this)">Muskegon Heights</button>
+    <button class="city-btn" onclick="showCity('grand-haven',this)">Grand Haven</button>
+  </div>
+
+  <!-- GRAND RAPIDS -->
+  <div class="city-panel active" id="city-gr">
+    <div class="city-header">
+      <h2>Grand Rapids</h2>
+      <div class="city-meta">Kent County · 2nd largest city in Michigan · County seat · District's urban core</div>
+    </div>
+    <div class="city-body">
+      <div class="city-stats-row">
+        <div class="city-stat"><div class="val">~200K</div><div class="lbl">Population</div></div>
+        <div class="city-stat"><div class="val">$69,108</div><div class="lbl">Median HH Income</div></div>
+        <div class="city-stat"><div class="val">10.9%</div><div class="lbl">Foreign-Born</div></div>
+        <div class="city-stat"><div class="val">16.3%</div><div class="lbl">Hispanic/Latino</div></div>
+      </div>
+      <div class="grid-2">
+        <div>
+          <h3 style="font-size:13px;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px">Demographics</h3>
+          <div class="chart-wrap" style="height:160px"><canvas id="grChart"></canvas></div>
+          <p style="font-size:12px;color:var(--gray);margin-top:8px">White 57.5% · Hispanic 16.3% · Black 17.5% · Asian ~4%</p>
+          <p style="font-size:13px;color:#374151;margin-top:10px"><strong>Latino Community:</strong> ~60% Mexican ancestry; also Guatemalan, Central American, Dominican. Roosevelt Park neighborhood is historic Latino heart. Hispanic Center of Western Michigan serves ~30K people annually. Community dates to 1920s when Mexican workers came for railroad jobs.</p>
+        </div>
+        <div>
+          <h3 style="font-size:13px;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px">Economy & Institutions</h3>
+          <div class="key-fact"><div class="kf-icon">🏥</div><div class="kf-text"><strong>Corewell Health (fmr. Spectrum Health)</strong>31,000+ employees, $7B+ economic impact. Largest employer in West Michigan.</div></div>
+          <div class="key-fact"><div class="kf-icon">🪑</div><div class="kf-text"><strong>Steelcase</strong>Global office furniture leader, HQ in Grand Rapids metro. 10,000+ worldwide. ("Furniture City" legacy)</div></div>
+          <div class="key-fact"><div class="kf-icon">🎓</div><div class="kf-text"><strong>Universities</strong>Calvin University, Grand Valley State (Pew downtown campus), Aquinas College, GRCC. Major educational employers.</div></div>
+          <div class="key-fact"><div class="kf-icon">🔬</div><div class="kf-text"><strong>Van Andel Institute</strong>Biomedical research; significant R&D presence in Grand Rapids.</div></div>
+          <div class="key-fact"><div class="kf-icon">🎨</div><div class="kf-text"><strong>ArtPrize</strong>International art competition. 500K+ visitors in 19 days annually. Uses all of downtown as venue. $500K in prizes. Founded by Rick DeVos (yes, that DeVos family).</div></div>
+          <div class="key-fact"><div class="kf-icon">🏛️</div><div class="kf-text"><strong>Gerald R. Ford Presidential Museum</strong>Ford grew up in Grand Rapids; only U.S. president from Michigan; buried here. Major landmark.</div></div>
+        </div>
+      </div>
+      <div style="margin-top:16px">
+        <h3 style="font-size:13px;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px">What Scholten Has Done for Grand Rapids</h3>
+        <div class="funding-item big"><div class="fi-amount">$25M</div><div class="fi-body"><div class="fi-title">East Beltline Bridge over I-96 (RAISE Grant)</div><div class="fi-loc">Widening from 5 to 7 lanes, ADA pedestrian walkways, dedicated bike infrastructure. Construction: March–Nov 2027.</div></div></div>
+        <div class="funding-item big"><div class="fi-amount">$16M+</div><div class="fi-body"><div class="fi-title">TSA Airport Security Funding — DOGE Fight Win</div><div class="fi-loc">Unfrozen from Trump EO hold. Preserved 50+ construction jobs at Gerald R. Ford International Airport.</div></div></div>
+        <div class="funding-item"><div class="fi-amount">$8.6M</div><div class="fi-body"><div class="fi-title">GRR Airport Improvements Grant</div><div class="fi-loc">Gerald R. Ford International Airport</div></div></div>
+        <div class="funding-item"><div class="fi-amount">$2.4M</div><div class="fi-body"><div class="fi-title">GRR Airport Upgrades</div><div class="fi-loc">Gerald R. Ford International Airport</div></div></div>
+        <div class="funding-item"><div class="fi-amount">$1M+</div><div class="fi-body"><div class="fi-title">Grand Rapids Water Resource Recovery Facility UV Disinfection Upgrade</div><div class="fi-loc">City of Grand Rapids — critical water treatment infrastructure</div></div></div>
+        <div class="funding-item"><div class="fi-amount">$959K</div><div class="fi-body"><div class="fi-title">Butterworth Street Stormwater Project</div><div class="fi-loc">City of Grand Rapids</div></div></div>
+        <div class="funding-item"><div class="fi-amount">$1M</div><div class="fi-body"><div class="fi-title">United Methodist Community House 904 Renovation</div><div class="fi-loc">Grand Rapids — social services facility</div></div></div>
+        <div class="funding-item"><div class="fi-amount">$789K</div><div class="fi-body"><div class="fi-title">GRR Terminal Enhancement (Taxiway B lighting)</div><div class="fi-loc">Gerald R. Ford Airport Authority</div></div></div>
+        <div class="funding-item"><div class="fi-amount">$367K</div><div class="fi-body"><div class="fi-title">Corewell Health Medical/Research Grant</div><div class="fi-loc">Grand Rapids</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WYOMING -->
+  <div class="city-panel" id="city-wyoming">
+    <div class="city-header">
+      <h2>Wyoming</h2>
+      <div class="city-meta">Kent County · 3rd largest city in Michigan (often overlooked) · Borders Grand Rapids to the south</div>
+    </div>
+    <div class="city-body">
+      <div class="city-stats-row">
+        <div class="city-stat"><div class="val">~76,500</div><div class="lbl">Population</div></div>
+        <div class="city-stat"><div class="val">$73,677</div><div class="lbl">Median HH Income</div></div>
+        <div class="city-stat"><div class="val">26.5%</div><div class="lbl">Hispanic/Latino</div></div>
+        <div class="city-stat"><div class="val">9%</div><div class="lbl">Black/African American</div></div>
+      </div>
+      <div class="grid-2">
+        <div>
+          <p style="font-size:13px;color:#374151;margin-bottom:12px"><strong>Wyoming is the most Hispanic city in West Michigan</strong> — 26.5% Latino makes it one of the highest concentrations of any Michigan city. White: 57.6%. Working-class demographics with significant light manufacturing and warehousing.</p>
+          <p style="font-size:13px;color:#374151;margin-bottom:12px">Median age: 33 (young population). 17.8% of Hispanic residents live below the poverty line. Often overlooked in media coverage of Grand Rapids metro despite being Michigan's 3rd largest city.</p>
+          <p style="font-size:13px;color:#374151"><strong>Political significance:</strong> Wyoming's diverse, working-class Latino and Black electorate is a key part of MI-3's Democratic coalition. Scholten's child labor enforcement advocacy, manufacturing job focus, and housing affordability work directly targets Wyoming constituents.</p>
+        </div>
+        <div>
+          <h3 style="font-size:13px;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px">Key Industries</h3>
+          <div class="key-fact"><div class="kf-icon">🏭</div><div class="kf-text"><strong>Manufacturing</strong>Light manufacturing, automotive parts, food processing. Largest employment sector.</div></div>
+          <div class="key-fact"><div class="kf-icon">🛒</div><div class="kf-text"><strong>Retail Trade</strong>Major retail corridors along 28th Street — one of Michigan's busiest commercial strips.</div></div>
+          <div class="key-fact"><div class="kf-icon">🏥</div><div class="kf-text"><strong>Healthcare/Social Assistance</strong>Growing sector serving diverse population.</div></div>
+          <div class="key-fact"><div class="kf-icon">📦</div><div class="kf-text"><strong>Warehousing & Distribution</strong>Industrial corridors serve the broader Grand Rapids logistics hub.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KENTWOOD -->
+  <div class="city-panel" id="city-kentwood">
+    <div class="city-header">
+      <h2>Kentwood</h2>
+      <div class="city-meta">Kent County · Southeast suburb of Grand Rapids · High immigrant/refugee population</div>
+    </div>
+    <div class="city-body">
+      <div class="city-stats-row">
+        <div class="city-stat"><div class="val">~54,100</div><div class="lbl">Population</div></div>
+        <div class="city-stat"><div class="val">$73,647</div><div class="lbl">Median HH Income</div></div>
+        <div class="city-stat"><div class="val">10.4%</div><div class="lbl">Non-Citizen (high)</div></div>
+        <div class="city-stat"><div class="val">10.36%</div><div class="lbl">Poverty Rate</div></div>
+      </div>
+      <div class="grid-2">
+        <div>
+          <p style="font-size:13px;color:#374151;margin-bottom:12px">Demographics: White 54.6% · Black 19.3% · Hispanic 11.1% · High immigrant population (only 90.2% U.S. citizens vs 93.2% national avg). Median age: 34. Employment growth 1.46% 2023-24.</p>
+          <p style="font-size:13px;color:#374151;margin-bottom:12px"><strong>Refugee resettlement hub:</strong> Kentwood has a significant Somali and Burmese/Karen refugee community, drawn by resettlement programs. This makes it one of the most diverse cities in West Michigan.</p>
+          <p style="font-size:13px;color:#374151">Scholten's immigration law background and her work with refugee communities makes her particularly relevant to Kentwood constituents.</p>
+        </div>
+        <div>
+          <h3 style="font-size:13px;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px">Key Industries & Scholten Wins</h3>
+          <div class="key-fact"><div class="kf-icon">🏭</div><div class="kf-text"><strong>Production/Manufacturing</strong>Largest employment category.</div></div>
+          <div class="key-fact"><div class="kf-icon">🏢</div><div class="kf-text"><strong>Office/Administrative</strong>Significant suburban office employment.</div></div>
+          <div class="key-fact"><div class="kf-icon">🌉</div><div class="kf-text"><strong>Scholten Win: $250K for Non-Motorized Bridge</strong>Bridge over I-96 at Forest Hill Ave — connects neighborhoods to regional trail network.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WALKER -->
+  <div class="city-panel" id="city-walker">
+    <div class="city-header">
+      <h2>Walker</h2>
+      <div class="city-meta">Kent County · Northwest suburb of Grand Rapids · Home to two major corporate HQs</div>
+    </div>
+    <div class="city-body">
+      <div class="city-stats-row">
+        <div class="city-stat"><div class="val">~25,200</div><div class="lbl">Population</div></div>
+        <div class="city-stat"><div class="val">$73,835</div><div class="lbl">Median HH Income</div></div>
+        <div class="city-stat"><div class="val">~84%</div><div class="lbl">White (predominantly)</div></div>
+        <div class="city-stat"><div class="val">64.3%</div><div class="lbl">Homeownership Rate</div></div>
+      </div>
+      <div class="grid-2">
+        <div>
+          <p style="font-size:13px;color:#374151;margin-bottom:12px">Primarily residential suburb with significant industrial and commercial corridors. Borders Grand Rapids to the north and west. Median age: 36.3.</p>
+          <p style="font-size:13px;color:#374151"><strong>Notably white and middle-class</strong> — represents the more traditionally Republican suburban demographic that Scholten's faith-centered, moderate approach is specifically designed to appeal to. "People who didn't leave the Republican Party; the Republican Party left them."</p>
+        </div>
+        <div>
+          <h3 style="font-size:13px;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px">Corporate HQs Here</h3>
+          <div class="key-fact"><div class="kf-icon">🛒</div><div class="kf-text"><strong>Meijer (HQ)</strong>The major Midwest grocery/retail chain — beloved regional institution. 10,340+ employees across region.</div></div>
+          <div class="key-fact"><div class="kf-icon">🧹</div><div class="kf-text"><strong>Bissell (HQ)</strong>Vacuum and floor care products manufacturer. Global consumer brand based in Walker.</div></div>
+          <div class="key-fact"><div class="kf-icon">🏭</div><div class="kf-text"><strong>Manufacturing</strong>Industrial corridors with manufacturing and distribution businesses.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MUSKEGON -->
+  <div class="city-panel" id="city-muskegon">
+    <div class="city-header">
+      <h2>Muskegon</h2>
+      <div class="city-meta">Muskegon County · On Lake Michigan at the mouth of Muskegon Lake · Industrial port city</div>
+    </div>
+    <div class="city-body">
+      <div class="city-stats-row">
+        <div class="city-stat"><div class="val">~38,300</div><div class="lbl">Population</div></div>
+        <div class="city-stat"><div class="val">$44,735</div><div class="lbl">Median HH Income</div></div>
+        <div class="city-stat"><div class="val">24.85%</div><div class="lbl">Poverty Rate</div></div>
+        <div class="city-stat"><div class="val">30%</div><div class="lbl">Black/African American</div></div>
+      </div>
+      <div class="grid-2">
+        <div>
+          <p style="font-size:13px;color:#374151;margin-bottom:12px">Demographics: White 55.2% · Black 30% · Multiracial 11.2% · Hispanic ~7%. Median age: 38. A city of significant racial diversity and economic struggle — median income of $44,735 is well below the district average of $77,215.</p>
+          <p style="font-size:13px;color:#374151;margin-bottom:12px"><strong>Industrial history:</strong> Muskegon was a significant manufacturing city. The long decline of manufacturing jobs has hit it hard. The harbor handles commercial shipping (sand, gravel, limestone, coal, petroleum) and supports commercial fishing.</p>
+          <p style="font-size:13px;color:#374151"><strong>Tourism assets:</strong> Lake Michigan beaches, Muskegon State Park, P.J. Hoffmaster State Park, Muskegon Museum of Art, USS Silversides submarine museum. Tourism offers economic diversification.</p>
+        </div>
+        <div>
+          <h3 style="font-size:13px;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px">Economy & Scholten Wins</h3>
+          <div class="key-fact"><div class="kf-icon">🏭</div><div class="kf-text"><strong>Manufacturing</strong>3,136 employed. Metal fabrication, auto parts.</div></div>
+          <div class="key-fact"><div class="kf-icon">🏥</div><div class="kf-text"><strong>Healthcare/Social Assistance</strong>2,473 employed.</div></div>
+          <div class="key-fact"><div class="kf-icon">🛒</div><div class="kf-text"><strong>Retail Trade</strong>2,064 employed.</div></div>
+          <div class="key-fact"><div class="kf-icon">🚧</div><div class="kf-text"><strong>Scholten Win: $380K Modular Vehicle Barrier System</strong>Event safety infrastructure for City of Muskegon.</div></div>
+          <div class="key-fact"><div class="kf-icon">🌊</div><div class="kf-text"><strong>Lake Michigan Shoreline</strong>Major tourist draw; charter fishing, beaches, lighthouses.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MUSKEGON HEIGHTS -->
+  <div class="city-panel" id="city-muskegon-heights">
+    <div class="city-header" style="background:linear-gradient(135deg,#7c2d12,#9a3412)">
+      <h2>Muskegon Heights</h2>
+      <div class="city-meta">Muskegon County · Borders Muskegon to the south · One of Michigan's poorest cities</div>
+    </div>
+    <div class="city-body">
+      <div class="city-stats-row">
+        <div class="city-stat"><div class="val">~9,840</div><div class="lbl">Population</div></div>
+        <div class="city-stat"><div class="val">$35,239</div><div class="lbl">Median HH Income</div></div>
+        <div class="city-stat"><div class="val">34.1%</div><div class="lbl">Poverty Rate</div></div>
+        <div class="city-stat"><div class="val">~18%</div><div class="lbl">Unemployment Rate</div></div>
+      </div>
+      <div class="grid-2">
+        <div>
+          <p style="font-size:13px;color:#374151;margin-bottom:12px">Demographics: Black 75.4% · White 15.8% · Multiracial 4.3%. Median age: 32.7. Families in poverty: 38.9%. One of the poorest cities in Michigan.</p>
+          <p style="font-size:13px;color:#374151;margin-bottom:12px"><strong>Context:</strong> Muskegon Heights represents the most economically distressed community in MI-3. Long-term decline of manufacturing jobs — which were the primary employer for the Black working class — has left the city devastated. High unemployment (~18%), very low incomes, very high poverty.</p>
+          <p style="font-size:13px;color:#374151">The Broadway Avenue project (below) is a direct investment in this community's physical and economic revitalization.</p>
+        </div>
+        <div>
+          <h3 style="font-size:13px;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px">Scholten's Investment</h3>
+          <div class="funding-item big"><div class="fi-amount">$2M</div><div class="fi-body"><div class="fi-title">Broadway Avenue Reconstruction & Streetscape (Phase II)</div><div class="fi-loc">Muskegon Heights — roadway reconstruction, protected bike lanes, streetscape improvements, infrastructure upgrades. Scholten's largest single investment in the most economically distressed community in MI-3.</div></div></div>
+          <p style="font-size:13px;color:#374151;margin-top:12px">This is Scholten's most significant investment in environmental justice / majority-Black community. It signals attention to the district's most vulnerable residents.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GRAND HAVEN -->
+  <div class="city-panel" id="city-grand-haven">
+    <div class="city-header" style="background:linear-gradient(135deg,#0e7490,#0891b2)">
+      <h2>Grand Haven</h2>
+      <div class="city-meta">Ottawa County · Lake Michigan resort city · At the mouth of the Grand River · Manufacturing & tourism hub</div>
+    </div>
+    <div class="city-body">
+      <div class="city-stats-row">
+        <div class="city-stat"><div class="val">~11,000</div><div class="lbl">Population</div></div>
+        <div class="city-stat"><div class="val">Above avg</div><div class="lbl">Median HH Income</div></div>
+        <div class="city-stat"><div class="val">Predominantly</div><div class="lbl">White</div></div>
+        <div class="city-stat"><div class="val">Lake MI</div><div class="lbl">Shoreline Access</div></div>
+      </div>
+      <div class="grid-2">
+        <div>
+          <p style="font-size:13px;color:#374151;margin-bottom:12px">Grand Haven sits at the mouth of the Grand River where it meets Lake Michigan. It is a tourist destination known for its beaches, two lighthouses, pier, boardwalk, wharf, and Great Lakes port.</p>
+          <p style="font-size:13px;color:#374151;margin-bottom:12px"><strong>Ottawa County context:</strong> Ottawa County is historically one of the most Republican counties in Michigan. It's Dutch Reformed, deeply conservative, and religiously observant. Scholten's Dutch heritage, faith identity, and moderate approach is directly pitched at voters here.</p>
+          <p style="font-size:13px;color:#374151">The county also includes Allendale Township (home to Grand Valley State University main campus) and Coopersville — a mix of higher-ed and agricultural communities.</p>
+        </div>
+        <div>
+          <h3 style="font-size:13px;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px">Major Employers Here</h3>
+          <div class="key-fact"><div class="kf-icon">🚗</div><div class="kf-text"><strong>Shape Corp (HQ)</strong>Global automotive and industrial components manufacturer. One of Grand Haven's largest employers.</div></div>
+          <div class="key-fact"><div class="kf-icon">⚙️</div><div class="kf-text"><strong>GHSP (HQ)</strong>Mechanical and electromechanical systems for global clients. HQ in Grand Haven.</div></div>
+          <div class="key-fact"><div class="kf-icon">🏥</div><div class="kf-text"><strong>North Ottawa Community Health System</strong>Regional healthcare for Ottawa County communities.</div></div>
+          <div class="key-fact"><div class="kf-icon">🌊</div><div class="kf-text"><strong>Tourism</strong>Grand Haven State Park, two lighthouses, pier, charter fishing, Great Lakes port access. Summer tourism is major economic driver.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== FUNDING / ACCOMPLISHMENTS ===================== -->
+<div class="section" id="section-funding">
+  <div class="section-title">Accomplishments & Federal Funding</div>
+  <div class="section-sub">Specific projects and dollars secured for MI-3</div>
+
+  <div class="card" style="margin-bottom:20px">
+    <h3>Funding by the Numbers</h3>
+    <div class="city-stats-row" style="grid-template-columns:repeat(4,1fr)">
+      <div class="city-stat"><div class="val">$41.5M+</div><div class="lbl">Total Federal $ Secured (est.)</div></div>
+      <div class="city-stat"><div class="val">15/15</div><div class="lbl">FY24 Community Projects Funded (100%)</div></div>
+      <div class="city-stat"><div class="val">$11.5M</div><div class="lbl">FY24 Community Project Funding</div></div>
+      <div class="city-stat"><div class="val">50+</div><div class="lbl">Jobs Preserved (DOGE/TSA fight)</div></div>
+    </div>
+    <div class="chart-wrap" style="height:240px;margin-top:16px"><canvas id="fundingChart"></canvas></div>
+  </div>
+
+  <div class="card" style="margin-bottom:20px">
+    <h3>Major Wins (Flagship)</h3>
+    <div class="funding-item big"><div class="fi-amount">$25M</div><div class="fi-body"><div class="fi-title">East Beltline Bridge over I-96 — RAISE Grant (Jan 2025)</div><div class="fi-loc">Widening from 5 to 7 lanes · ADA pedestrian walkways · Dedicated bicycle infrastructure · Construction: March–Nov 2027 · Grand Rapids metro</div></div></div>
+    <div class="funding-item big"><div class="fi-amount">$16M+</div><div class="fi-body"><div class="fi-title">TSA Airport Security Funding — Won Back from DOGE (Apr 2025)</div><div class="fi-loc">Gerald R. Ford International Airport · Frozen by Trump executive order · Scholten fought and won · Preserved 50+ construction jobs</div></div></div>
+    <div class="funding-item big"><div class="fi-amount">$8.6M</div><div class="fi-body"><div class="fi-title">Gerald R. Ford International Airport Improvements Grant</div><div class="fi-loc">Grand Rapids · Terminal and infrastructure improvements</div></div></div>
+  </div>
+
+  <div class="card" style="margin-bottom:20px">
+    <h3>FY2024 Community Project Funding — All 15/15 Projects Funded ($11.5M Total)</h3>
+    <div class="funding-item"><div class="fi-amount">$2M</div><div class="fi-body"><div class="fi-title">Broadway Avenue Reconstruction & Streetscape (Phase II)</div><div class="fi-loc">City of Muskegon Heights — largest single investment in most economically distressed community in district</div></div></div>
+    <div class="funding-item"><div class="fi-amount">$1M+</div><div class="fi-body"><div class="fi-title">Grand Rapids Water Resource Recovery Facility — UV Disinfection Upgrade</div><div class="fi-loc">City of Grand Rapids — critical water treatment infrastructure</div></div></div>
+    <div class="funding-item"><div class="fi-amount">$1M</div><div class="fi-body"><div class="fi-title">United Methodist Community House 904 Renovation</div><div class="fi-loc">Grand Rapids — social services facility renovation</div></div></div>
+    <div class="funding-item"><div class="fi-amount">$959K</div><div class="fi-body"><div class="fi-title">Butterworth Street Stormwater Project</div><div class="fi-loc">City of Grand Rapids</div></div></div>
+    <div class="funding-item"><div class="fi-amount">$801K</div><div class="fi-body"><div class="fi-title">Terminal Enhancement Project — Taxiway B Lighting</div><div class="fi-loc">Gerald R. Ford International Airport Authority</div></div></div>
+    <div class="funding-item"><div class="fi-amount">$789K</div><div class="fi-body"><div class="fi-title">Terminal Enhancement Project (Phase 2)</div><div class="fi-loc">Gerald R. Ford International Airport Authority</div></div></div>
+    <div class="funding-item"><div class="fi-amount">$380K</div><div class="fi-body"><div class="fi-title">Modular Vehicle Barrier System</div><div class="fi-loc">City of Muskegon — event safety infrastructure</div></div></div>
+    <div class="funding-item"><div class="fi-amount">$367K</div><div class="fi-body"><div class="fi-title">Corewell Health Medical/Research Grant</div><div class="fi-loc">Grand Rapids</div></div></div>
+    <div class="funding-item"><div class="fi-amount">$250K</div><div class="fi-body"><div class="fi-title">Non-Motorized Bridge over I-96 at Forest Hill Ave</div><div class="fi-loc">City of Kentwood — connects neighborhoods to regional trail network</div></div></div>
+    <div class="funding-item"><div class="fi-amount">$250K</div><div class="fi-body"><div class="fi-title">Rapid-Line Inc. Grant</div><div class="fi-loc">Grand Rapids</div></div></div>
+  </div>
+
+  <div class="card">
+    <h3>Other Infrastructure & Advocacy Wins</h3>
+    <div class="funding-item"><div class="fi-amount">$2.4M</div><div class="fi-body"><div class="fi-title">Gerald R. Ford International Airport Upgrades</div><div class="fi-loc">Grand Rapids</div></div></div>
+    <div class="funding-item"><div class="fi-amount">$5.1M</div><div class="fi-body"><div class="fi-title">Grand Rapids Clean Water Initiative (with EPA Administrator)</div><div class="fi-loc">Grand Rapids — highlighted 21,000+ lead service lines, pushed Bipartisan Infrastructure Law funds</div></div></div>
+    <div style="margin-top:12px;padding:12px 14px;background:#fffbeb;border:1px solid #fcd34d;border-radius:8px">
+      <p style="font-size:14px;font-weight:700;color:#92400e;margin-bottom:4px">Lead Pipes Advocacy</p>
+      <p style="font-size:13px;color:#78350f">Grand Rapids has 21,000+ lead service lines — more than half in communities of focus (low-income, minority neighborhoods). Scholten has been pushing for Bipartisan Infrastructure Law funding to replace them. This affects majority-Black and Latino neighborhoods most severely.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== IMMIGRANTS ===================== -->
+<div class="section" id="section-immigrants">
+  <div class="section-title">Immigrant Communities</div>
+  <div class="section-sub">The diversity of MI-3 — who's here, where, and why it matters</div>
+
+  <div class="card" style="margin-bottom:20px">
+    <h3>Overview</h3>
+    <div class="grid-3">
+      <div class="city-stat"><div class="val">~4.6%</div><div class="lbl">District Foreign-Born (below national 14.8%)</div></div>
+      <div class="city-stat"><div class="val">~10.9%</div><div class="lbl">Grand Rapids City Foreign-Born</div></div>
+      <div class="city-stat"><div class="val">~21,600</div><div class="lbl">Foreign-Born in Grand Rapids City</div></div>
+    </div>
+    <p style="font-size:13px;color:#374151;margin-top:12px">Immigrant communities are concentrated in the <strong>urban core</strong> (Grand Rapids, Wyoming, Kentwood) rather than spread across the district. The district's Dutch Reformed heritage means Ottawa County communities (Grand Haven, Hudsonville area) are predominantly white American-born. The diversity is urban.</p>
+  </div>
+
+  <div class="immigrant-card">
+    <div class="ic-header" style="background:linear-gradient(135deg,#c2410c,#ea580c)">🇲🇽 Hispanic / Latino Community — Largest Immigrant-Origin Group</div>
+    <div class="ic-body">
+      <div class="grid-2">
+        <div>
+          <p style="margin-bottom:10px"><strong>District-wide:</strong> ~11.15% (~88,200 people). <strong>Grand Rapids city:</strong> ~16% (~31,700). <strong>Wyoming:</strong> 26.5% — one of the most Hispanic cities in Michigan.</p>
+          <div class="ic-stat">~60% Mexican ancestry</div>
+          <div class="ic-stat">Guatemalan community</div>
+          <div class="ic-stat">Central American</div>
+          <div class="ic-stat">Dominican Republic</div>
+          <div class="ic-stat">Kent County grew 29% (2010–2020)</div>
+        </div>
+        <div>
+          <p style="font-size:13px;margin-bottom:8px"><strong>History:</strong> The Latino community in Grand Rapids dates to the 1920s when Mexican workers came for railroad jobs. The population tripled from under 10,000 in 1990 to 29,000+ by 2010 and has kept growing.</p>
+          <p style="font-size:13px;margin-bottom:8px"><strong>Geographic anchor:</strong> Roosevelt Park neighborhood in Grand Rapids is the historic heart of the Latino community. The Hispanic Center of Western Michigan (in Roosevelt Park) serves ~30,000 individuals annually.</p>
+          <p style="font-size:13px"><strong>Economic profile:</strong> Concentrated in manufacturing, agricultural supply chain, food processing. Higher poverty rates than district average — 17.8% of Hispanic residents in Wyoming live below poverty line.</p>
+        </div>
+      </div>
+      <div style="margin-top:12px;padding:10px 12px;background:#fff7ed;border-radius:6px">
+        <p style="font-size:13px;color:#9a3412"><strong>Scholten's relevance:</strong> As an immigration attorney, she has direct personal expertise in the legal challenges facing this community. Her support for comprehensive immigration reform (Dignity Act), her work at Michigan Immigrant Rights Center, and her deep community ties make her a natural ally — though her Laken Riley Act vote created some tension.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="immigrant-card">
+    <div class="ic-header" style="background:linear-gradient(135deg,#1d4ed8,#3b82f6)">🇲🇲 Burmese / Karen Refugee Community</div>
+    <div class="ic-body">
+      <div class="grid-2">
+        <div>
+          <p style="font-size:13px;margin-bottom:8px">Significant refugee community primarily in <strong>Kentwood and Grand Rapids</strong>. Drawn by refugee resettlement programs. The Karen people (ethnic minority from Myanmar) have faced persecution and arrived as refugees, often with limited English and significant trauma histories.</p>
+          <div class="ic-stat">Concentrated in Kentwood</div>
+          <div class="ic-stat">Refugee resettlement</div>
+          <div class="ic-stat">Limited English community</div>
+        </div>
+        <div>
+          <p style="font-size:13px"><strong>Scholten's relevance:</strong> Her background at Catholic Charities immigration casework and Michigan Immigrant Rights Center means she has direct professional experience with refugee resettlement. Refugee communities are a key constituency that value her immigration expertise and advocacy.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="immigrant-card">
+    <div class="ic-header" style="background:linear-gradient(135deg,#065f46,#059669)">🇸🇴 Somali Community</div>
+    <div class="ic-body">
+      <div class="grid-2">
+        <div>
+          <p style="font-size:13px;margin-bottom:8px">Presence in <strong>Kentwood and Grand Rapids</strong>. Part of the broader Michigan Somali diaspora (Michigan has one of the largest Somali communities in the U.S., centered in Metro Detroit, with a secondary community in Grand Rapids area).</p>
+          <div class="ic-stat">Kentwood & Grand Rapids</div>
+          <div class="ic-stat">Muslim community</div>
+          <div class="ic-stat">Refugee background</div>
+        </div>
+        <div>
+          <p style="font-size:13px"><strong>Political note:</strong> The Somali community's Muslim identity and strong concerns about Gaza and U.S. foreign policy created political friction with Scholten's refusal to call for a ceasefire. This is a real tension within her coalition.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="immigrant-card">
+    <div class="ic-header" style="background:linear-gradient(135deg,#4338ca,#6366f1)">🇳🇱 Dutch-Heritage Communities (Cultural Influence)</div>
+    <div class="ic-body">
+      <p style="font-size:13px;margin-bottom:8px">Not recent immigrants, but the Dutch Reformed cultural heritage <strong>profoundly shapes the political and social character</strong> of the western part of the district (Ottawa County, Grand Haven, and surrounding areas). Communities like Hudsonville, Zeeland, and Holland (just outside the district) are overwhelmingly Dutch-American.</p>
+      <div class="ic-stat">Christian Reformed Church</div>
+      <div class="ic-stat">Calvinist tradition</div>
+      <div class="ic-stat">Deeply conservative historically</div>
+      <div class="ic-stat">Scholten's own heritage</div>
+      <p style="font-size:13px;margin-top:10px"><strong>Why it matters:</strong> Scholten grew up in Hudsonville, attended Unity Christian High School, is a deacon at LaGrave Avenue CRC. Her Dutch Reformed roots and faith identity are genuine — not performative. This is the cultural water she swam in, and it's exactly why she can credibly appeal to voters who have historically voted Republican but feel the party left them.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== NEWS & QUOTES ===================== -->
+<div class="section" id="section-news">
+  <div class="section-title">News, Quotes & Context</div>
+  <div class="section-sub">What she's been in the news for and her most memorable statements</div>
+
+  <div class="grid-2" style="margin-bottom:20px">
+    <div>
+      <h3 style="font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--gray);margin-bottom:12px">Recent News (2024–2025)</h3>
+      <div class="news-item highlight">
+        <div class="ni-date">April 2025</div>
+        <div class="ni-title">Won $16M+ Back from DOGE for Airport Security</div>
+        <div class="ni-body">Successfully fought to unfreeze TSA airport security funding frozen by Trump executive order. Gerald R. Ford International Airport. Preserved 50+ construction jobs. Major constituent win that she trumpeted loudly.</div>
+      </div>
+      <div class="news-item highlight">
+        <div class="ni-date">January 2025</div>
+        <div class="ni-title">$25M RAISE Grant for East Beltline Bridge</div>
+        <div class="ni-body">Announced $25 million federal grant to replace/widen the East Beltline Bridge over I-96. Construction to begin March 2027. Her largest single infrastructure win for the district.</div>
+      </div>
+      <div class="news-item">
+        <div class="ni-date">March 2025</div>
+        <div class="ni-title">Town Hall Draws 1,000+ Constituents</div>
+        <div class="ni-body">Reports "literally thousands" of constituent calls about DOGE and Trump actions. 1,000+ people showed up. Called Trump a "wannabe dictator." Wore pink during Trump's congressional address as protest with Democratic Women's Caucus.</div>
+      </div>
+      <div class="news-item">
+        <div class="ni-date">2025</div>
+        <div class="ni-title">CLEAR Act Introduced — DOGE Accountability</div>
+        <div class="ni-body">Introduced bill to subject DOGE and similar temporary government organizations to FOIA requirements. Became a national voice on Musk/DOGE transparency.</div>
+      </div>
+      <div class="news-item">
+        <div class="ni-date">2024</div>
+        <div class="ni-title">First Michigan Dem to Call for Biden to Step Aside</div>
+        <div class="ni-body">Politically risky early move that preceded similar calls from others. Signals willingness to break with party leadership when she believes it's right.</div>
+      </div>
+      <div class="news-item">
+        <div class="ni-date">2024</div>
+        <div class="ni-title">Primary Challenger on Gaza/Ceasefire</div>
+        <div class="ni-body">Faced primary challenger Salim Al-Shatel (Palestinian-American) specifically over her refusal to call for a ceasefire in Gaza. Won with 91% of the primary vote — showing her base is solid despite left-wing pressure.</div>
+      </div>
+    </div>
+    <div>
+      <h3 style="font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--gray);margin-bottom:12px">Key Quotes</h3>
+      <div class="quote-block">
+        <blockquote>"Our biggest mistake has been completely giving up that lane of faith."</blockquote>
+        <cite>On why Democrats lost working-class religious voters — 19th News, 2023</cite>
+      </div>
+      <div class="quote-block">
+        <blockquote>"It's really important for me to talk about being a Christian and a pro-choice Democrat, and how those two things can and very much do exist together."</blockquote>
+        <cite>On her identity — Ms. Magazine, 2024</cite>
+      </div>
+      <div class="quote-block">
+        <blockquote>"So much of the story of West Michigan is people feeling like they didn't leave the Republican Party, but the Republican Party left them."</blockquote>
+        <cite>On her district and her electoral coalition</cite>
+      </div>
+      <div class="quote-block">
+        <blockquote>"This was a clear case of Trump and Musk putting political ideology over common sense. TSA's own infrastructure funds, already appropriated by Congress, were held hostage. That's not efficiency — it's dysfunction."</blockquote>
+        <cite>On DOGE freezing airport security funds, 2025</cite>
+      </div>
+      <div class="quote-block">
+        <blockquote>"I'm not going to let our government be hijacked by a wannabe dictator."</blockquote>
+        <cite>At her March 2025 town hall</cite>
+      </div>
+      <div class="quote-block">
+        <blockquote>"Hamas started this war and can end it today. But they choose not to."</blockquote>
+        <cite>On the Israel-Gaza conflict</cite>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERVIEW PREP SECTION -->
+  <div class="card" style="background:linear-gradient(135deg,#0f2d6b,#1a4fa0);color:white;border:none">
+    <h3 style="color:rgba(255,255,255,0.7)">Interview Prep: Key Themes to Know</h3>
+    <div class="grid-2" style="gap:16px">
+      <div>
+        <div style="background:rgba(255,255,255,0.12);border-radius:8px;padding:12px;margin-bottom:10px">
+          <div style="font-weight:700;margin-bottom:4px">⛪ Faith & Moderation</div>
+          <div style="font-size:13px;opacity:0.9">Her defining political brand. Be ready to speak to why faith matters in this district, and why she frames issues through a Christian lens without being socially conservative.</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.12);border-radius:8px;padding:12px;margin-bottom:10px">
+          <div style="font-weight:700;margin-bottom:4px">🌐 Immigration Expertise</div>
+          <div style="font-size:13px;opacity:0.9">She is literally an immigration attorney who worked at DOJ. The immigrant communities in the district (Latino, Karen, Somali) are key constituencies. Know the nuance of her Laken Riley Act vote.</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.12);border-radius:8px;padding:12px">
+          <div style="font-weight:700;margin-bottom:4px">🚧 Infrastructure & Funding</div>
+          <div style="font-size:13px;opacity:0.9">She's on Transportation & Infrastructure and that's where most of her wins come from. Know the East Beltline Bridge, the airport wins, the Muskegon Heights Broadway project.</div>
+        </div>
+      </div>
+      <div>
+        <div style="background:rgba(255,255,255,0.12);border-radius:8px;padding:12px;margin-bottom:10px">
+          <div style="font-weight:700;margin-bottom:4px">🏠 Housing & Economic Inequality</div>
+          <div style="font-size:13px;opacity:0.9">Home prices doubled while incomes rose 30%. 21,000+ lead pipes in GR. Muskegon Heights at 34% poverty. These are real district problems she's working on.</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.12);border-radius:8px;padding:12px;margin-bottom:10px">
+          <div style="font-weight:700;margin-bottom:4px">✊ DOGE / Trump Resistance</div>
+          <div class="ni-body" style="font-size:13px;opacity:0.9">In 2025 she's been one of the more active fighters vs. DOGE — and has actual wins to show for it ($16M TSA funds). Her constituents are calling her in the thousands. This is a live issue.</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.12);border-radius:8px;padding:12px">
+          <div style="font-weight:700;margin-bottom:4px">🗺️ Grand Rapids Identity</div>
+          <div style="font-size:13px;opacity:0.9">First Dem to represent GR since 1977. The city's Dutch Reformed heritage, the art scene (ArtPrize), Corewell Health dominance, the furniture industry legacy, and the Ford Museum — this is her community context.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end .main -->
+
+<script>
+// NAV
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('section-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ELECTIONS
+function showElection(year, btn) {
+  ['2024','2022','2020'].forEach(y => {
+    const el = document.getElementById('elec-' + y);
+    if (el) el.style.display = 'none';
+  });
+  document.getElementById('elec-' + year).style.display = 'block';
+  document.querySelectorAll('#section-bio .city-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// CITIES
+function showCity(id, btn) {
+  document.querySelectorAll('.city-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.city-selector .city-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('city-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// TOGGLE
+document.querySelectorAll('.toggle-header').forEach(h => {
+  h.addEventListener('click', () => {
+    const body = h.nextElementSibling;
+    const arrow = h.querySelector('.toggle-arrow');
+    body.classList.toggle('open');
+    if (arrow) arrow.classList.toggle('open');
+  });
+});
+
+// CHARTS
+window.addEventListener('load', () => {
+  // Race chart
+  const raceCtx = document.getElementById('raceChart');
+  if (raceCtx) {
+    new Chart(raceCtx, {
+      type: 'doughnut',
+      data: {
+        labels: ['White (non-Hispanic)', 'Hispanic/Latino', 'Black/African American', 'Asian', 'Multiracial/Other'],
+        datasets: [{
+          data: [70, 11.15, 10.33, 3.03, 5.49],
+          backgroundColor: ['#3b82f6','#f97316','#8b5cf6','#10b981','#6b7280'],
+          borderWidth: 2, borderColor: '#fff'
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { position: 'right', labels: { font: { size: 11 }, boxWidth: 12, padding: 8 } } }
+      }
+    });
+  }
+
+  // Industry chart
+  const indCtx = document.getElementById('industryChart');
+  if (indCtx) {
+    new Chart(indCtx, {
+      type: 'bar',
+      data: {
+        labels: ['Manufacturing', 'Healthcare', 'Retail Trade', 'Education', 'Professional Svcs', 'Finance'],
+        datasets: [{
+          label: 'Kent County Jobs',
+          data: [62218, 53863, 38228, 25000, 22000, 18000],
+          backgroundColor: ['#1a4fa0','#2563eb','#3b82f6','#60a5fa','#93c5fd','#bfdbfe'],
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false, indexAxis: 'y',
+        plugins: { legend: { display: false } },
+        scales: { x: { ticks: { font: { size: 10 }, callback: v => v >= 1000 ? (v/1000).toFixed(0)+'K' : v } }, y: { ticks: { font: { size: 11 } } } }
+      }
+    });
+  }
+
+  // Grand Rapids race chart
+  const grCtx = document.getElementById('grChart');
+  if (grCtx) {
+    new Chart(grCtx, {
+      type: 'doughnut',
+      data: {
+        labels: ['White', 'Black', 'Hispanic', 'Asian', 'Other'],
+        datasets: [{
+          data: [57.5, 17.5, 16.3, 4, 4.7],
+          backgroundColor: ['#3b82f6','#8b5cf6','#f97316','#10b981','#6b7280'],
+          borderWidth: 2, borderColor: '#fff'
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { position: 'right', labels: { font: { size: 11 }, boxWidth: 10, padding: 6 } } }
+      }
+    });
+  }
+
+  // Funding chart
+  const fundCtx = document.getElementById('fundingChart');
+  if (fundCtx) {
+    new Chart(fundCtx, {
+      type: 'bar',
+      data: {
+        labels: ['East Beltline Bridge (RAISE)', 'TSA Airport Funding (DOGE Win)', 'GRR Airport Grant', 'Clean Water Initiative (GR)', 'Broadway Ave (Muskegon Hts)', 'GR Water Facility', 'UMC House 904', 'GRR Airport Upgrades', 'Butterworth Stormwater', 'Other Community Projects'],
+        datasets: [{
+          label: 'Federal Funding ($)',
+          data: [25000000, 16000000, 8600000, 5100000, 2000000, 1000000, 1000000, 2400000, 959752, 2000000],
+          backgroundColor: [
+            '#1a4fa0','#dc2626','#2563eb','#059669','#d97706',
+            '#0891b2','#7c3aed','#0891b2','#4f46e5','#6b7280'
+          ],
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { ticks: { font: { size: 10 }, maxRotation: 45 } },
+          y: { ticks: { font: { size: 10 }, callback: v => '$' + (v/1000000).toFixed(1)+'M' } }
+        }
+      }
+    });
+  }
+});
+</script>
+</body>
+</html>
